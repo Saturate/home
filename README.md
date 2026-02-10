@@ -22,6 +22,16 @@ Smarthome Setup with Docker. With internal services and external services, confi
 2. Move the volume folder to the path you want to use. Make sure to change all the configs you want.
 3. ???
 
+## USB Serial Devices
+
+To find persistent device paths for USB sticks (Z-Wave, Zigbee, etc.):
+
+```bash
+ls -la /dev/serial/by-id/
+```
+
+Use these paths in `docker-compose.yml` instead of `/dev/ttyUSB0` or `/dev/ttyACM0` to avoid devices swapping after a reboot.
+
 ## Z-wave
 
 Generate NETWORK KEY:
