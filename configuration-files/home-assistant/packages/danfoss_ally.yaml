@@ -1,0 +1,16 @@
+automation:
+  - alias: "Sync aqara_t1_2 → danfoss_ally_2 external sensor"
+    trigger:
+      - platform: state
+        entity_id: sensor.aqara_t1_2_temperature
+      - platform: time_pattern
+        minutes: "/5"
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.aqara_t1_2_temperature') not in ['unavailable', 'unknown'] }}"
+    action:
+      - service: mqtt.publish
+        data:
+          topic: zigbee2mqtt/danfoss_ally_2/set
+          payload_template: >-
+            {"external_measured_room_sensor": {{ (states('sensor.aqara_t1_2_temperature') | float * 100) | int }}}

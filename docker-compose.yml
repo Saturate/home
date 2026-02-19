@@ -60,6 +60,7 @@ services:
       - ${VOLUME_PATH}/home-assistant:/config
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
+      - ./configuration-files/home-assistant/packages:/config/packages
     cap_add:
       - NET_ADMIN
       - NET_BIND_SERVICE
