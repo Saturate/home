@@ -176,7 +176,7 @@ services:
 
   adguard-home:
     container_name: adguard
-    image: adguard/adguardhome:armhf-latest
+    image: adguard/adguardhome:latest
     restart: unless-stopped
     volumes:
       - ${VOLUME_PATH}/adguard/work:/opt/adguardhome/work
@@ -191,8 +191,8 @@ services:
       - "67:67"
       - "68:68"
     dns:
-      - 127.0.0.1 # Adguard DNS
-      - 1.1.1.1 # # Cloudflare DNS fallback
+      - 1.1.1.1
+      - 1.0.0.1
     labels:
       - traefik.enable=true
       - traefik.http.routers.adguard.entrypoints=https
