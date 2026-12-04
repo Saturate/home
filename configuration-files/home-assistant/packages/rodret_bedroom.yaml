@@ -1,0 +1,18 @@
+automation:
+  - id: rodret_1_controller
+    alias: RODRET 1 - Controller
+    description: Bedroom RODRET dimmer
+    use_blueprint:
+      path: EPMatt/ikea_e2201.yaml
+      input:
+        controller_device: 5eea1ee0bd47bdd88bcf0e6446c70542
+
+  - id: rodret_1_hook_light
+    alias: RODRET 1 - Hook - Light
+    description: Bedroom RODRET dimmer controls bedroom light
+    use_blueprint:
+      path: EPMatt/light.yaml
+      input:
+        controller_device: 5eea1ee0bd47bdd88bcf0e6446c70542
+        controller_model: IKEA E2201 RODRET Dimmer
+        light: light.0x001788010fff5917
