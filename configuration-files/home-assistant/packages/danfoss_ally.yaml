@@ -1,0 +1,57 @@
+# Z2M friendly names are "danfos_ally_N" (one s); the topics must match that spelling.
+# external_measured_room_sensor is in hundredths of a degree.
+automation:
+  - id: danfoss_ally_2_external_sensor
+    alias: "Sync aqara_t1_2 → danfos_ally_2 external sensor"
+    triggers:
+      - trigger: state
+        entity_id: sensor.aqara_t1_2_temperature
+      - trigger: time_pattern
+        minutes: "/5"
+    conditions:
+      - condition: template
+        value_template: "{{ states('sensor.aqara_t1_2_temperature') not in ['unavailable', 'unknown'] }}"
+    actions:
+      - action: mqtt.publish
+        data:
+          topic: zigbee2mqtt/danfos_ally_2/set
+          payload: >-
+            {"external_measured_room_sensor": {{ (states('sensor.aqara_t1_2_temperature') | float * 100) | int }}}
+
+  - id: danfoss_ally_3_external_sensor
+    alias: "Sync aqara_t1_4 → danfos_ally_3 external sensor"
+    triggers:
+      - trigger: state
+        entity_id: sensor.aqara_t1_4_temperature
+      - trigger: time_pattern
+        minutes: "/5"
+    conditions:
+      - condition: template
+        value_template: "{{ states('sensor.aqara_t1_4_temperature') not in ['unavailable', 'unknown'] }}"
+    actions:
+      - action: mqtt.publish
+        data:
+          topic: zigbee2mqtt/danfos_ally_3/set
+          payload: >-
+            {"external_measured_room_sensor": {{ (states('sensor.aqara_t1_4_temperature') | float * 100) | int }}}
+
+  - id: danfoss_ally_4_external_sensor
+    alias: "Sync aqara_t1_1 → danfos_ally_4 external sensor"
+    triggers:
+      - trigger: state
+        entity_id: sensor.aqara_t1_1_temperature
+      - trigger: time_pattern
+        minutes: "/5"
+    conditions:
+      - condition: template
+        value_template: "{{ states('sensor.aqara_t1_1_temperature') not in ['unavailable', 'unknown'] }}"
+    actions:
+      - action: mqtt.publish
+        data:
+          topic: zigbee2mqtt/danfos_ally_4/set
+          payload: >-
+            {"external_measured_room_sensor": {{ (states('sensor.aqara_t1_1_temperature') | float * 100) | int }}}
+      - action: mqtt.publish
+        data:
+          topic: zigbee2mqtt/danfos_ally_4/set
+          payload: '{"radiator_covered": true}'
